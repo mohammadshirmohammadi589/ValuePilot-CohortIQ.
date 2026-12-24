@@ -114,9 +114,7 @@ def render_cohortiq(raw: pd.DataFrame, source_label: str, source_key: str):
     st.caption("CohortIQ uses all countries and the first worksheet supplied to the notebook. It does not combine workbook sheets automatically.")
 
 
-@st.cache_data(show_spinner="Running the original ValuePilot methodology…")
-@st.cache_data
-@st.cache_data
+@st.cache_data(show_spinner="Loading the original project demo data…")
 def load_demo():
     return pd.read_csv(
         ROOT / "data" / "demo" / "online_retail_II_sample.csv.gz",
@@ -135,6 +133,18 @@ if "client_name" not in st.session_state: st.session_state.client_name = None
 st.markdown("<style>.block-container{padding-top:1.7rem;padding-bottom:2rem}.metric-card{background:#111827;border:1px solid #273449;padding:16px;border-radius:12px}.small-note{color:#8291a7;font-size:.85rem}</style>", unsafe_allow_html=True)
 st.title("CustomerGrowth Intelligence")
 st.caption("Customer Value, Retention & Marketing Intelligence")
+
+# Product introduction video. Place the normal-speed (1.0x) MP4 in assets/demo.mp4.
+VIDEO_PATH = ROOT / "assets" / "demo.mp4"
+
+st.subheader("Watch the Product Demo")
+st.caption("A short walkthrough of the platform using demonstration data.")
+if VIDEO_PATH.is_file():
+    st.video(str(VIDEO_PATH))
+else:
+    st.info("The product demo video will appear here when assets/demo.mp4 is added to the project.")
+
+st.divider()
 
 with st.sidebar:
     st.header("Workspace")
